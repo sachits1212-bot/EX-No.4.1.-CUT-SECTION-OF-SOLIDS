@@ -5,42 +5,104 @@
 To create the solid model from given drawing and section the solid model
 
 ## REQUIREMENTS: 
-1. Autodesk fusion 360
-2. Windows 10
-3.16 GB of RAM (integrated graphics recommend 1 GB or more)
-4. 2.5 Mbps or faster download; 500 Kbps or faster upload 
-
+Hardware Requirements:
+  Processor (CPU): 64-bit x86-based processor
+  Memory (RAM): Minimum 8 GB (16 GB or higher recommended)
+  Graphics Card (GPU): Dedicated GPU with 1 GB VRAM minimum
+  Disk Space: Approximately 8.5 GB of free storage space
+  Input Devices: 3-button mouse with scroll wheel
+Software Requirements:
+  Operating System: Microsoft Windows 11 / 10 (64-bit) or macOS (12.0 Monterey or later)
+  CAD Software: Autodesk Fusion 360 (Active License / Student Edition)
 ## PROCEDURE:
-1.	Open new file and then select sketch icon.
-2.	Select the plane for sketching. 
-3.	Use sketching features (line, circle, arc, rectangle, polygon, etc.,) to draw the given sketch
+Step 1: Create the Base Flange Profile
 
-![image](https://user-images.githubusercontent.com/113594316/198825274-c6a8d3ee-fb19-4641-b915-8d2e000c40a8.png)
+1.Click on Create Sketch and select the XY Plane (Top Plane).
+2.Draw the main centerline along the X-axis.
+3.Draw a central circle of Diameter 50mm centered at the origin (O, 0)
+4.Draw two circles of R15mm (Diameter 30 mm centered at (— 35, O) and (35, O) relative to the origin.
+5.Draw two mounting hole circles of diameter12 mm centered at the same points (— 35, O) and (35, O).
+6.Draw smooth tangent lines connecting the outer arc circles (R15) to the central cylinder profile (diameter 50 mm) on both top and bottom sides using the Line tool and applying Tangent Constraints.
+7.Trim any unnecessary inner geometry using the Trim tool (T) to create a dean, closed outer boundary outline for the flange base
+8.Click Finish Sketch
 
-4.	Use sketch modifying features (cut, trim, mirror, move, etc.,) to edit the sketch.
+<img width="713" height="517" alt="Screenshot 2026-11-18 212705" src="https://github.com/user-attachments/assets/ced26a6b-abbe-4721-85d1-578ccaf32b36" />
 
-![image](https://user-images.githubusercontent.com/113594316/198825282-0d3de4b8-b6d9-446a-ae2a-461955057399.png)
+Step 2: Extrude the Base Flange
 
-5.	Use inspect feature to measure the dimensions of sketch.
+1.Select the Extrude tool (E).
+2.Select the base flange profile (excluding the two diameter 12 mm holes).
+3.Enter Distance = 10mm in the upward direction.
+4.Set Operation to New Body and click 0K.
 
-![image](https://user-images.githubusercontent.com/113594316/198825301-194365b4-69d2-42ad-8545-a68d3ca1f442.png)
+<img width="367" height="462" alt="Screenshot 2026-11-18 212717" src="https://github.com/user-attachments/assets/9221ea7b-4a80-4fe8-b1e9-9a4b679b00a1" />
 
-6.	After finishing the sketch use finish sketch option to finalize the sketch.
+<img width="712" height="500" alt="Screenshot 2026-11-18 212729" src="https://github.com/user-attachments/assets/9e5f44bd-739c-4f95-98f8-b72da7d82003" />
 
-![image](https://user-images.githubusercontent.com/113594316/198825314-b90f6aba-da26-4f0d-8d61-a03e8ad0d765.png)
+Step 3: Create and Extrude the Central Boss Cylinder
+1. Click Create Sketch and select the top nat face of the newly created base flange (or the XY Plane).
+2. Draw a circle centered at the origin with Diameter = 50 mm.
+3. CliCk FiniSh Sketch.
+4. Select the Extrude tool (E).
 
-7.Use extrude option to convert 3D model from sketch
+<img width="258" height="297" alt="Screenshot 2026-11-18 212754" src="https://github.com/user-attachments/assets/b4fa4903-854a-4296-ae99-f56b080e2fe7" />
 
-![image](https://user-images.githubusercontent.com/113594316/198825328-205fac21-1322-4d67-894b-6fd92e454e26.png)
+5. Select the 50 mm circular profile.
+6. Set Distance = 18mm (giving a total height Of 28mm from the bottom face: 10mm + 18mm = 28mm).
+7. Set Operation to Join and click 0K.
 
-8.Use revolve option to convert 2D to 3D.
+<img width="367" height="456" alt="Screenshot 2026-11-18 212813" src="https://github.com/user-attachments/assets/40b27942-dded-4b06-9a0f-5236fa319b9e" />
 
-![image](https://user-images.githubusercontent.com/113594316/198825337-455049de-f053-48b8-9dd0-ebeb189c0dde.png)
+<img width="717" height="571" alt="Screenshot 2026-11-18 212827" src="https://github.com/user-attachments/assets/fdee08bc-d6e5-416c-9a55-96c8c8416516" />
 
-## INPUT:
-![image](https://user-images.githubusercontent.com/113594316/198825351-b514a4e7-06af-4ee0-8197-e8267749f8a8.png)
+Step 5: Create the Stepped Counterbore Hole
+
+1.Select the Extrude tool again, select the inner annular region profile (between diameter 30 mm and diameter 20 mm), set the distance upward to 22mm ( 28mm total height minus the 6mm counterbore depth), set the operation to Join, and click 0K.
+
+<img width="717" height="571" alt="Screenshot 2026-11-18 212827" src="https://github.com/user-attachments/assets/7040676f-d11d-428f-b859-e85f4f81bc02" />
+
+<img width="712" height="517" alt="Screenshot 2026-11-18 212858" src="https://github.com/user-attachments/assets/e8ee1c2c-76ae-4569-8824-255c5ab3ed54" />
+
+Step 6: Create the Side Cross Hole (Diameter = 6 mm)
+
+1.Construct an offset plane or select an orthogonal construction plane (XZ Plane or YZ Plane) passing through the center of the cylinder.
+2.Click Create Sketch on that plane.
+3.Draw a circle with Diameter = 6 mm.
+4.Dimension its position:
+  Vertical distance: 12mm down from the top face (or 16mm up from the bottom base line).
+  Align the center vertically with the central axis.
+
+<img width="710" height="442" alt="Screenshot 2026-11-18 212912" src="https://github.com/user-attachments/assets/cf244375-eaad-4898-951c-d2ab7eef65c6" />
+
+5.Click Finish Sketch
+6.Select the Extrude Tool (E).
+7.Select the diameter = 6 mm circle profile.
+8.Set Direction to One Side (extruding towards the inner cavity) or Symmetric/Through Wall.
+9.Set Operation to Cut and click 0K.
+
+<img width="372" height="515" alt="Screenshot 2026-11-18 212926" src="https://github.com/user-attachments/assets/23aff51c-86f4-44dc-b573-265962924ca9" />
+
+
+<img width="722" height="495" alt="Screenshot 2026-11-18 212935" src="https://github.com/user-attachments/assets/77ed4332-9e30-4fae-a6b3-10e13e3663b4" />
+
+Step 7: Inspect Internal Features via Section Analysis:
+
+1. Go to the top application menu bar, click on Inspect, and select Section Analysis.
+2. Choose an orthogonal construction plane (such as the XZ or YZ plane) passing through the center origin of the model.
+
+<img width="383" height="190" alt="Screenshot 2026-11-18 212946" src="https://github.com/user-attachments/assets/52c5a01e-a519-47db-ae29-8fdd1f6d37c5" />
+
+3. Set the offset distance to Omm to cut the Object in half vertically along the centerline, and click 0K to dynamically inspect internal features like thestepped counterbore, through-hole, and side lubrication hole.
+
+<img width="372" height="410" alt="Screenshot 2026-11-18 212955" src="https://github.com/user-attachments/assets/a9957f87-f6d8-44e2-983d-ee834632048e" />
+
+<img width="722" height="322" alt="Screenshot 2026-11-18 213014" src="https://github.com/user-attachments/assets/73f339d5-dbf9-4827-9e60-11d19df57a6c" />
 
 ## OUTPUT:
+
+<img width="712" height="580" alt="Screenshot 2026-11-18 213207" src="https://github.com/user-attachments/assets/9c58a0e9-bf72-4bed-951c-1763983266e6" />
+
+<img width="987" height="701" alt="Screenshot 2026-11-18 204815" src="https://github.com/user-attachments/assets/66651546-5684-4a6f-8e6c-926eb4c11f58" />
 
 ## RESULT:
 
